@@ -1,0 +1,30 @@
+| Provider | Language | Stage | N | P50 ms | P70 ms | P90 ms | P100 ms |
+|---|---|---|---:|---:|---:|---:|---:|
+| offline-extractive | all | transcribe | 60 | 0.006 | 0.008 | 0.013 | 0.060 |
+| offline-extractive | all | classify_intent | 60 | 0.014 | 0.018 | 0.033 | 0.276 |
+| offline-extractive | all | retrieve | 60 | 0.413 | 0.532 | 0.880 | 4.062 |
+| offline-extractive | all | grounding_check | 60 | 0.018 | 0.024 | 0.038 | 0.493 |
+| offline-extractive | all | generate | 60 | 0.034 | 0.042 | 0.083 | 0.169 |
+| offline-extractive | all | postcheck | 60 | 0.047 | 0.056 | 0.119 | 0.205 |
+| offline-extractive | all | total | 60 | 6.406 | 9.635 | 13.467 | 30.865 |
+| offline-extractive | en | transcribe | 30 | 0.006 | 0.008 | 0.013 | 0.021 |
+| offline-extractive | en | classify_intent | 30 | 0.014 | 0.017 | 0.057 | 0.276 |
+| offline-extractive | en | retrieve | 30 | 0.420 | 0.509 | 0.821 | 4.062 |
+| offline-extractive | en | grounding_check | 30 | 0.018 | 0.020 | 0.054 | 0.493 |
+| offline-extractive | en | generate | 30 | 0.033 | 0.039 | 0.074 | 0.169 |
+| offline-extractive | en | postcheck | 30 | 0.045 | 0.052 | 0.121 | 0.205 |
+| offline-extractive | en | total | 30 | 6.212 | 9.800 | 14.473 | 30.865 |
+| offline-extractive | hi | transcribe | 15 | 0.006 | 0.009 | 0.013 | 0.060 |
+| offline-extractive | hi | classify_intent | 15 | 0.014 | 0.019 | 0.025 | 0.031 |
+| offline-extractive | hi | retrieve | 15 | 0.407 | 0.599 | 0.843 | 1.333 |
+| offline-extractive | hi | grounding_check | 15 | 0.017 | 0.027 | 0.049 | 0.100 |
+| offline-extractive | hi | generate | 15 | 0.035 | 0.043 | 0.101 | 0.125 |
+| offline-extractive | hi | postcheck | 15 | 0.048 | 0.064 | 0.116 | 0.132 |
+| offline-extractive | hi | total | 15 | 6.042 | 11.659 | 14.322 | 18.973 |
+| offline-extractive | ta | transcribe | 15 | 0.006 | 0.007 | 0.010 | 0.042 |
+| offline-extractive | ta | classify_intent | 15 | 0.014 | 0.018 | 0.028 | 0.037 |
+| offline-extractive | ta | retrieve | 15 | 0.408 | 0.515 | 0.941 | 1.315 |
+| offline-extractive | ta | grounding_check | 15 | 0.020 | 0.024 | 0.032 | 0.036 |
+| offline-extractive | ta | generate | 15 | 0.034 | 0.056 | 0.072 | 0.081 |
+| offline-extractive | ta | postcheck | 15 | 0.044 | 0.050 | 0.078 | 0.119 |
+| offline-extractive | ta | total | 15 | 7.021 | 8.885 | 10.715 | 12.332 |
