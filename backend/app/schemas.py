@@ -2,7 +2,7 @@ from typing import Any, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
-Language = Literal["en", "hi", "ta", "te", "bn", "unknown"]
+Language = Literal["en", "hi", "ta", "te", "bn", "gu", "mr", "kn", "ml", "pa", "unknown"]
 
 
 class Chunk(BaseModel):
@@ -24,7 +24,7 @@ class RetrievedChunk(Chunk):
 
 class QueryRequest(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
-    language: str | None = None
+    language: Language | None = None
     provider: str | None = None
 
 
@@ -34,10 +34,12 @@ class QueryResponse(BaseModel):
     language: str
     answer: str
     provider: str
+    transcription_provider: str | None = None
     chunks: list[RetrievedChunk] = []
     guardrail: str = "passed"
     guardrail_reason: str | None = None
     timings_ms: dict[str, float] = {}
+    retrieval_tier: str = "primary"
 
 
 class PipelineState(TypedDict, total=False):
@@ -56,3 +58,5 @@ class PipelineState(TypedDict, total=False):
     audio: bytes
     audio_filename: str
     audio_content_type: str
+    transcription_provider: str | None
+    retrieval_tier: str

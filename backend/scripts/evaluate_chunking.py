@@ -22,7 +22,7 @@ def evaluate(output_dir: Path = Path("artifacts")) -> list[dict]:
     rows = []
     for strategy in ("fixed", "semantic", "native", "metadata"):
         chunks = chunk_passages(passages, strategy)
-        retriever = HybridRetriever(chunks)
+        retriever = HybridRetriever(chunks, use_ml=False)
         hits_at_3 = hits_at_5 = relevant_at_3 = 0
         for item in queries:
             results = retriever.search(item["query"], item["language"], top_k=5)

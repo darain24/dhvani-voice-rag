@@ -9,16 +9,29 @@ from typing import Any
 from langgraph.graph import END, StateGraph
 
 from .config import Settings
-from .guardrails import context_sufficient, detect_language, groundedness, unsafe_reason
-from .providers import ProviderRouter, refusal, transcribe_sarvam
+from .guardrails import (
+    context_sufficient,
+    groundedness,
+    low_information_reason,
+    unsafe_reason,
+)
+from .languages import detect_language, normalize_language
+from .providers import ProviderRouter, refusal
 from .retrieval import HybridRetriever
 from .schemas import PipelineState, RetrievedChunk
 from .tracing import TraceStore
 
 
 class RAGPipeline:
-    def __init__(self, settings: Settings, retriever: HybridRetriever, traces: TraceStore):
+    def __init__(
+        self,
+        settings: Settings,
+        retriever: HybridRetriever,
+        traces: TraceStore,
+        fallback_retriever: HybridRetriever | None = None,
+    ):
         self.settings, self.retriever, self.traces = settings, retriever, traces
+        self.fallback_retriever = fallback_retriever
         self.providers = ProviderRouter(settings)
         self.graph = self._build_graph()
 
@@ -77,36 +90,31 @@ class RAGPipeline:
 
     def _node(self, name: str, function: Callable[[PipelineState], Awaitable[dict[str, Any]]]):
         async def wrapped(state: PipelineState) -> dict[str, Any]:
-            started, error, retries = time.perf_counter(), None, 0
-            output: dict[str, Any] = {}
-            for attempt in range(3):
-                try:
-                    output = await asyncio.wait_for(
-                        function(state), timeout=self.settings.request_timeout_seconds
-                    )
-                    retries = attempt
-                    break
-                except Exception as exc:
-                    error, retries = str(exc), attempt
-                    if attempt == 2:
-                        self.traces.write(
-                            state["run_id"],
-                            name,
-                            (time.perf_counter() - started) * 1000,
-                            False,
-                            retries,
-                            _safe(state),
-                            {},
-                            error,
-                        )
-                        raise
-                    await asyncio.sleep(0.1 * (2**attempt))
+            started = time.perf_counter()
+            try:
+                # Each graph node executes exactly once. In particular, a
+                # timeout or provider error must never multiply paid API calls.
+                output = await asyncio.wait_for(
+                    function(state), timeout=self.settings.request_timeout_seconds
+                )
+            except Exception as exc:
+                self.traces.write(
+                    state["run_id"],
+                    name,
+                    (time.perf_counter() - started) * 1000,
+                    False,
+                    0,
+                    _safe(state),
+                    {},
+                    str(exc),
+                )
+                raise
             latency = (time.perf_counter() - started) * 1000
             timings = {**state.get("timings_ms", {}), name: round(latency, 3)}
             output["timings_ms"] = timings
-            output["retry_counts"] = {**state.get("retry_counts", {}), name: retries}
+            output["retry_counts"] = {**state.get("retry_counts", {}), name: 0}
             self.traces.write(
-                state["run_id"], name, latency, True, retries, _safe(state), _safe(output), error
+                state["run_id"], name, latency, True, 0, _safe(state), _safe(output), None
             )
             return output
 
@@ -114,42 +122,62 @@ class RAGPipeline:
 
     async def _transcribe(self, state: PipelineState) -> dict[str, Any]:
         if state.get("audio"):
-            result = await transcribe_sarvam(
+            result = await self.providers.transcribe(
                 state["audio"],
                 state.get("audio_filename", "voice.webm"),
                 state.get("audio_content_type", "audio/webm"),
-                self.settings,
             )
             transcript = result.get("transcript") or result.get("text") or ""
             if not transcript:
                 raise RuntimeError("Sarvam returned an empty transcript")
             language = result.get("language_code") or result.get("language")
-            normalized_language = language.split("-")[0].lower() if language else None
+            normalized_language = _normalize_transcription_language(language, transcript)
             return {
                 "query": transcript,
                 "transcript": transcript,
                 "requested_language": normalized_language,
+                "transcription_provider": result.get("transcription_provider"),
             }
         return {"transcript": state["query"]}
 
     async def _classify(self, state: PipelineState) -> dict[str, Any]:
         language = state.get("requested_language") or detect_language(state["transcript"])
-        unsafe = unsafe_reason(state["transcript"])
+        blocked_reason = unsafe_reason(state["transcript"]) or low_information_reason(
+            state["transcript"]
+        )
         return {
             "language": language,
-            "guardrail": "blocked" if unsafe else "passed",
-            "guardrail_reason": unsafe,
+            "guardrail": "blocked" if blocked_reason else "passed",
+            "guardrail_reason": blocked_reason,
         }
 
     async def _retrieve(self, state: PipelineState) -> dict[str, Any]:
-        chunks = await asyncio.to_thread(
-            self.retriever.search,
+        # Keep native FAISS/PyTorch inference on the worker's main thread.
+        # On macOS, running this in asyncio.to_thread can segfault; timed-out
+        # thread work is also not cancellable and could be retried concurrently.
+        chunks = self.retriever.search(
             state["transcript"],
             state["language"],
             self.settings.top_k,
             self.settings.rerank_candidates,
         )
-        return {"chunks": [chunk.model_dump() for chunk in chunks]}
+        retrieval_tier = "primary"
+        if self.fallback_retriever and not context_sufficient(
+            chunks, self.settings.grounding_threshold
+        ):
+            fallback_chunks = self.fallback_retriever.search(
+                state["transcript"],
+                state["language"],
+                self.settings.top_k,
+                self.settings.full_rerank_candidates,
+            )
+            if context_sufficient(fallback_chunks, self.settings.grounding_threshold):
+                chunks = fallback_chunks
+                retrieval_tier = "full"
+        return {
+            "chunks": [chunk.model_dump() for chunk in chunks],
+            "retrieval_tier": retrieval_tier,
+        }
 
     async def _grounding(self, state: PipelineState) -> dict[str, Any]:
         chunks = [RetrievedChunk(**chunk) for chunk in state.get("chunks", [])]
@@ -162,11 +190,26 @@ class RAGPipeline:
     async def _generate(self, state: PipelineState) -> dict[str, Any]:
         chunks = [RetrievedChunk(**chunk) for chunk in state["chunks"]]
         answer, provider = await self.providers.generate(
-            state["transcript"], state["language"], chunks, state.get("provider")
+            state["transcript"],
+            state["language"],
+            chunks[: self.settings.generation_top_k],
+            state.get("provider"),
         )
+        if answer == refusal(state["language"]):
+            return {
+                "answer": answer,
+                "provider": provider,
+                "guardrail": "blocked",
+                "guardrail_reason": "generation_insufficient_context",
+            }
         return {"answer": answer, "provider": provider}
 
     async def _postcheck(self, state: PipelineState) -> dict[str, Any]:
+        if state.get("guardrail") == "blocked":
+            return {
+                "guardrail": "blocked",
+                "guardrail_reason": state.get("guardrail_reason"),
+            }
         chunks = [RetrievedChunk(**chunk) for chunk in state["chunks"]]
         score = groundedness(state["answer"], chunks)
         if score < self.settings.postcheck_threshold:
@@ -187,3 +230,7 @@ def _safe(value: Any) -> Any:
     if isinstance(value, list):
         return [_safe(item) for item in value]
     return value
+
+
+def _normalize_transcription_language(language: str | None, transcript: str) -> str:
+    return normalize_language(language, transcript)

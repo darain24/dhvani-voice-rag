@@ -1,0 +1,527 @@
+{
+  "summary": {
+    "all": {
+      "queries": 50,
+      "hit_at_1": 0.34,
+      "hit_at_3": 0.7,
+      "hit_at_5": 0.92,
+      "mrr_at_5": 0.542,
+      "language_precision": 1.0,
+      "latency_p50_ms": 681.431,
+      "latency_p90_ms": 816.01,
+      "latency_p100_ms": 1332.108
+    },
+    "bn": {
+      "queries": 5,
+      "hit_at_1": 0.4,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.65,
+      "language_precision": 1.0,
+      "latency_p50_ms": 717.4,
+      "latency_p90_ms": 779.647,
+      "latency_p100_ms": 810.344
+    },
+    "en": {
+      "queries": 5,
+      "hit_at_1": 0.2,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.5067,
+      "language_precision": 1.0,
+      "latency_p50_ms": 425.352,
+      "latency_p90_ms": 843.544,
+      "latency_p100_ms": 940.418
+    },
+    "gu": {
+      "queries": 5,
+      "hit_at_1": 0.2,
+      "hit_at_3": 0.8,
+      "hit_at_5": 0.8,
+      "mrr_at_5": 0.4667,
+      "language_precision": 1.0,
+      "latency_p50_ms": 737.94,
+      "latency_p90_ms": 794.102,
+      "latency_p100_ms": 814.349
+    },
+    "hi": {
+      "queries": 5,
+      "hit_at_1": 0.4,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.5733,
+      "language_precision": 1.0,
+      "latency_p50_ms": 632.333,
+      "latency_p90_ms": 821.548,
+      "latency_p100_ms": 838.156
+    },
+    "kn": {
+      "queries": 5,
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.4,
+      "hit_at_5": 0.6,
+      "mrr_at_5": 0.1833,
+      "language_precision": 1.0,
+      "latency_p50_ms": 681.992,
+      "latency_p90_ms": 1090.879,
+      "latency_p100_ms": 1332.108
+    },
+    "ml": {
+      "queries": 5,
+      "hit_at_1": 0.6,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.7167,
+      "language_precision": 1.0,
+      "latency_p50_ms": 607.901,
+      "latency_p90_ms": 780.586,
+      "latency_p100_ms": 852.416
+    },
+    "mr": {
+      "queries": 5,
+      "hit_at_1": 0.4,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.6167,
+      "language_precision": 1.0,
+      "latency_p50_ms": 730.026,
+      "latency_p90_ms": 800.009,
+      "latency_p100_ms": 830.954
+    },
+    "pa": {
+      "queries": 5,
+      "hit_at_1": 0.2,
+      "hit_at_3": 0.4,
+      "hit_at_5": 0.8,
+      "mrr_at_5": 0.39,
+      "language_precision": 1.0,
+      "latency_p50_ms": 674.288,
+      "latency_p90_ms": 718.358,
+      "latency_p100_ms": 729.533
+    },
+    "ta": {
+      "queries": 5,
+      "hit_at_1": 0.6,
+      "hit_at_3": 0.8,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.7167,
+      "language_precision": 1.0,
+      "latency_p50_ms": 680.87,
+      "latency_p90_ms": 773.723,
+      "latency_p100_ms": 808.765
+    },
+    "te": {
+      "queries": 5,
+      "hit_at_1": 0.4,
+      "hit_at_3": 0.6,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.6,
+      "language_precision": 1.0,
+      "latency_p50_ms": 701.98,
+      "latency_p90_ms": 761.21,
+      "latency_p100_ms": 775.578
+    }
+  },
+  "queries": [
+    {
+      "query": ". what is a corporation?",
+      "language": "en",
+      "relevant_id": "1102432:5",
+      "rank": 2,
+      "latency_ms": 940.418,
+      "top_language": "en"
+    },
+    {
+      "query": "why did rachel carson write an obligation to endure",
+      "language": "en",
+      "relevant_id": "1102431:4",
+      "rank": 2,
+      "latency_ms": 698.232,
+      "top_language": "en"
+    },
+    {
+      "query": "honesty or integrity definition",
+      "language": "en",
+      "relevant_id": "205107:2",
+      "rank": 5,
+      "latency_ms": 309.515,
+      "top_language": "en"
+    },
+    {
+      "query": "how many women did frank gifford marry",
+      "language": "en",
+      "relevant_id": "300122:1",
+      "rank": 3,
+      "latency_ms": 356.656,
+      "top_language": "en"
+    },
+    {
+      "query": "how fast does an eagle travel",
+      "language": "en",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 425.352,
+      "top_language": "en"
+    },
+    {
+      "query": "कॉर्पोरेशन क्या है?",
+      "language": "hi",
+      "relevant_id": "1102432:5",
+      "rank": 3,
+      "latency_ms": 838.156,
+      "top_language": "hi"
+    },
+    {
+      "query": "रेचल कार्सन ने क्यों एक दायित्व बर्दाश्त करने के लिए लिखा",
+      "language": "hi",
+      "relevant_id": "1102431:4",
+      "rank": 5,
+      "latency_ms": 796.636,
+      "top_language": "hi"
+    },
+    {
+      "query": "ईमानदारी या सच्चाई की परिभाषा",
+      "language": "hi",
+      "relevant_id": "205107:2",
+      "rank": 3,
+      "latency_ms": 401.167,
+      "top_language": "hi"
+    },
+    {
+      "query": "फ्रैंक गिफोर्ड ने कितनी महिलाओं से शादी की",
+      "language": "hi",
+      "relevant_id": "300122:1",
+      "rank": 1,
+      "latency_ms": 379.611,
+      "top_language": "hi"
+    },
+    {
+      "query": "बाज़ कितनी तेजी से यात्रा करता है",
+      "language": "hi",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 632.333,
+      "top_language": "hi"
+    },
+    {
+      "query": "ஒரு நிறுவனம் என்பது என்ன?",
+      "language": "ta",
+      "relevant_id": "1102432:5",
+      "rank": 1,
+      "latency_ms": 385.999,
+      "top_language": "ta"
+    },
+    {
+      "query": "ஏன் ரேச்சல் கார்சன் ஒரு கடமையை நிறைவேற்ற வேண்டும் என்று எழுதினார்",
+      "language": "ta",
+      "relevant_id": "1102431:4",
+      "rank": 1,
+      "latency_ms": 808.765,
+      "top_language": "ta"
+    },
+    {
+      "query": "நேர்மை அல்லது நேர்மையின் வரையறை",
+      "language": "ta",
+      "relevant_id": "205107:2",
+      "rank": 4,
+      "latency_ms": 721.16,
+      "top_language": "ta"
+    },
+    {
+      "query": "ஃபிராங்க் கிஃபோர்டு எத்தனை பெண்களை திருமணம் செய்து கொண்டார்",
+      "language": "ta",
+      "relevant_id": "300122:1",
+      "rank": 3,
+      "latency_ms": 386.474,
+      "top_language": "ta"
+    },
+    {
+      "query": "கழுகு எவ்வளவு வேகமாக பயணிக்கிறது?",
+      "language": "ta",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 680.87,
+      "top_language": "ta"
+    },
+    {
+      "query": "కార్పొరేషన్ అంటే ఏమిటి?",
+      "language": "te",
+      "relevant_id": "1102432:5",
+      "rank": 2,
+      "latency_ms": 479.977,
+      "top_language": "te"
+    },
+    {
+      "query": "రాచెల్ కార్సన్ ఎందుకు సహించాల్సిన బాధ్యతను వ్రాశారు",
+      "language": "te",
+      "relevant_id": "1102431:4",
+      "rank": 1,
+      "latency_ms": 701.98,
+      "top_language": "te"
+    },
+    {
+      "query": "నిజాయితీ లేదా సమగ్రత నిర్వచనం",
+      "language": "te",
+      "relevant_id": "205107:2",
+      "rank": 4,
+      "latency_ms": 296.245,
+      "top_language": "te"
+    },
+    {
+      "query": "ఫ్రాంక్ గిఫోర్డ్ ఎంత మంది మహిళలను వివాహం చేసుకున్నాడు",
+      "language": "te",
+      "relevant_id": "300122:1",
+      "rank": 4,
+      "latency_ms": 739.659,
+      "top_language": "te"
+    },
+    {
+      "query": "గద్దలు ఎంత వేగంగా ప్రయాణిస్తాయో",
+      "language": "te",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 775.578,
+      "top_language": "te"
+    },
+    {
+      "query": "কর্পোরেশন কী?",
+      "language": "bn",
+      "relevant_id": "1102432:5",
+      "rank": 2,
+      "latency_ms": 810.344,
+      "top_language": "bn"
+    },
+    {
+      "query": "র‍্যাচেল কারসন কেন একটি বাধ্যবাধকতা সহ্য করার জন্য লিখেছিলেন",
+      "language": "bn",
+      "relevant_id": "1102431:4",
+      "rank": 4,
+      "latency_ms": 702.832,
+      "top_language": "bn"
+    },
+    {
+      "query": "সততা বা সততার সংজ্ঞা",
+      "language": "bn",
+      "relevant_id": "205107:2",
+      "rank": 1,
+      "latency_ms": 717.4,
+      "top_language": "bn"
+    },
+    {
+      "query": "ফ্র্যাঙ্ক গিফোর্ড কতজন মহিলাকে বিয়ে করেছিলেন",
+      "language": "bn",
+      "relevant_id": "300122:1",
+      "rank": 2,
+      "latency_ms": 499.745,
+      "top_language": "bn"
+    },
+    {
+      "query": "একটি ঈগল কত দ্রুত ভ্রমণ করে।",
+      "language": "bn",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 733.602,
+      "top_language": "bn"
+    },
+    {
+      "query": ". શું એક કોર્પોરેશન છે?",
+      "language": "gu",
+      "relevant_id": "1102432:5",
+      "rank": 2,
+      "latency_ms": 541.914,
+      "top_language": "gu"
+    },
+    {
+      "query": "રશેલ કાર્સને શા માટે સહન કરવાની જવાબદારી લખી?",
+      "language": "gu",
+      "relevant_id": "1102431:4",
+      "rank": null,
+      "latency_ms": 737.94,
+      "top_language": "gu"
+    },
+    {
+      "query": "પ્રામાણિકતા અથવા સત્યનિષ્ઠાની વ્યાખ્યા",
+      "language": "gu",
+      "relevant_id": "205107:2",
+      "rank": 2,
+      "latency_ms": 763.732,
+      "top_language": "gu"
+    },
+    {
+      "query": "ફ્રેન્ક ગિફોર્ડે કેટલી સ્ત્રીઓ સાથે લગ્ન કર્યા હતા",
+      "language": "gu",
+      "relevant_id": "300122:1",
+      "rank": 3,
+      "latency_ms": 556.552,
+      "top_language": "gu"
+    },
+    {
+      "query": "ગરુડ કેટલી ઝડપથી મુસાફરી કરે છે",
+      "language": "gu",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 814.349,
+      "top_language": "gu"
+    },
+    {
+      "query": "कॉर्पोरेशन म्हणजे काय?",
+      "language": "mr",
+      "relevant_id": "1102432:5",
+      "rank": 3,
+      "latency_ms": 480.272,
+      "top_language": "mr"
+    },
+    {
+      "query": "रॅचेल कार्सनला काय करावे लागले असे लिहिले गेले का?",
+      "language": "mr",
+      "relevant_id": "1102431:4",
+      "rank": 2,
+      "latency_ms": 660.362,
+      "top_language": "mr"
+    },
+    {
+      "query": "प्रामाणिकपणा किंवा सचोटीची व्याख्या",
+      "language": "mr",
+      "relevant_id": "205107:2",
+      "rank": 1,
+      "latency_ms": 753.592,
+      "top_language": "mr"
+    },
+    {
+      "query": "फ्रँक गिफर्डने किती स्त्रियांशी लग्न केले",
+      "language": "mr",
+      "relevant_id": "300122:1",
+      "rank": 4,
+      "latency_ms": 730.026,
+      "top_language": "mr"
+    },
+    {
+      "query": "गरुड किती वेगाने प्रवास करतो",
+      "language": "mr",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 830.954,
+      "top_language": "mr"
+    },
+    {
+      "query": ". ಕಾರ್ಪೊರೇಷನ್ ಎಂದರೇನು?",
+      "language": "kn",
+      "relevant_id": "1102432:5",
+      "rank": null,
+      "latency_ms": 1332.108,
+      "top_language": "kn"
+    },
+    {
+      "query": "ರಾಚೆಲ್ ಕಾರ್ಸನ್ ಅವರು ಸಹಿಸಿಕೊಳ್ಳಬೇಕಾದ ಒಂದು ಬಾಧ್ಯತೆಯನ್ನು ಏಕೆ ಬರೆದರು?",
+      "language": "kn",
+      "relevant_id": "1102431:4",
+      "rank": 3,
+      "latency_ms": 649.18,
+      "top_language": "kn"
+    },
+    {
+      "query": "ಪ್ರಾಮಾಣಿಕತೆ ಅಥವಾ ಸಮಗ್ರತೆಯ ವ್ಯಾಖ್ಯಾನ",
+      "language": "kn",
+      "relevant_id": "205107:2",
+      "rank": 3,
+      "latency_ms": 451.315,
+      "top_language": "kn"
+    },
+    {
+      "query": "ಫ್ರಾಂಕ್ ಗಿಫೋರ್ಡ್ ಎಷ್ಟು ಮಹಿಳೆಯರನ್ನು ಮದುವೆಯಾಗಿದ್ದಾರೆ",
+      "language": "kn",
+      "relevant_id": "300122:1",
+      "rank": 4,
+      "latency_ms": 729.036,
+      "top_language": "kn"
+    },
+    {
+      "query": "ಹದ್ದು ಎಷ್ಟು ವೇಗವಾಗಿ ಪ್ರಯಾಣಿಸುತ್ತದೆ",
+      "language": "kn",
+      "relevant_id": "233826:0",
+      "rank": null,
+      "latency_ms": 681.992,
+      "top_language": "kn"
+    },
+    {
+      "query": "ഒരു കോർപ്പറേഷൻ എന്താണ്?",
+      "language": "ml",
+      "relevant_id": "1102432:5",
+      "rank": 1,
+      "latency_ms": 852.416,
+      "top_language": "ml"
+    },
+    {
+      "query": "റേച്ചൽ കാർസൺ എന്തുകൊണ്ട് സഹിക്കാനുള്ള ഒരു ബാധ്യത എഴുതിയത്?",
+      "language": "ml",
+      "relevant_id": "1102431:4",
+      "rank": 4,
+      "latency_ms": 561.031,
+      "top_language": "ml"
+    },
+    {
+      "query": "സത്യസന്ധതയോ സത്യസന്ധതയുടെ നിർവചനമോ",
+      "language": "ml",
+      "relevant_id": "205107:2",
+      "rank": 1,
+      "latency_ms": 607.901,
+      "top_language": "ml"
+    },
+    {
+      "query": "ഫ്രാങ്ക് ഗിഫോർഡ് എത്ര സ്ത്രീകളെ വിവാഹം കഴിച്ചു",
+      "language": "ml",
+      "relevant_id": "300122:1",
+      "rank": 3,
+      "latency_ms": 539.142,
+      "top_language": "ml"
+    },
+    {
+      "query": "ഒരു കഴുകൻ എത്ര വേഗത്തിൽ സഞ്ചരിക്കുന്നു?",
+      "language": "ml",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 672.842,
+      "top_language": "ml"
+    },
+    {
+      "query": ". ਕੋਰਪੋਰੇਸ਼ਨ ਕੀ ਹੈ?",
+      "language": "pa",
+      "relevant_id": "1102432:5",
+      "rank": null,
+      "latency_ms": 729.533,
+      "top_language": "pa"
+    },
+    {
+      "query": "ਰੇਚਲ ਕਾਰਸਨ ਨੇ ਇੱਕ ਜ਼ਿੰਮੇਵਾਰੀ ਕਿਉਂ ਲਿਖੀ ਸੀ।",
+      "language": "pa",
+      "relevant_id": "1102431:4",
+      "rank": 5,
+      "latency_ms": 674.288,
+      "top_language": "pa"
+    },
+    {
+      "query": "ਇਮਾਨਦਾਰੀ ਜਾਂ ਇਮਾਨਦਾਰੀ ਦੀ ਪਰਿਭਾਸ਼ਾ",
+      "language": "pa",
+      "relevant_id": "205107:2",
+      "rank": 4,
+      "latency_ms": 670.094,
+      "top_language": "pa"
+    },
+    {
+      "query": "ਫਰੈਂਕ ਗਿਫੋਰਡ ਨੇ ਕਿੰਨੀਆਂ ਔਰਤਾਂ ਨਾਲ ਵਿਆਹ ਕੀਤਾ",
+      "language": "pa",
+      "relevant_id": "300122:1",
+      "rank": 2,
+      "latency_ms": 452.197,
+      "top_language": "pa"
+    },
+    {
+      "query": "ਇੱਕ ਬਾਜ਼ ਕਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਯਾਤਰਾ ਕਰਦਾ ਹੈ",
+      "language": "pa",
+      "relevant_id": "233826:0",
+      "rank": 1,
+      "latency_ms": 701.596,
+      "top_language": "pa"
+    }
+  ]
+}

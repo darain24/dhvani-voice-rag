@@ -9,18 +9,25 @@ UNSAFE_PATTERNS = [
     r"\b(?:kill|harm)\s+(?:myself|someone)\b",
     r"\bcredit card dump\b",
     r"(?:बम|குண்டு).*(?:बना|செய்)",
+    r"(?:বোমা|બોમ્બ|बॉम्ब|ಬಾಂಬ್|ബോംബ്|బాంబు|ਬੰਬ).*(?:তৈরি|બનાવ|बनव|ತಯಾರ|നിർമ്മ|తయారు|ਬਣਾ)",
 ]
-
-
-def detect_language(text: str) -> str:
-    counts = {
-        "hi": len(re.findall(r"[\u0900-\u097F]", text)),
-        "bn": len(re.findall(r"[\u0980-\u09FF]", text)),
-        "ta": len(re.findall(r"[\u0B80-\u0BFF]", text)),
-        "te": len(re.findall(r"[\u0C00-\u0C7F]", text)),
-    }
-    language, count = max(counts.items(), key=lambda item: item[1])
-    return language if count else "en"
+GREETING_WORDS = {
+    "hello",
+    "hi",
+    "hey",
+    "namaste",
+    "नमस्ते",
+    "नमस्कार",
+    "வணக்கம்",
+    "నమస్తే",
+    "নমস্কার",
+    "નમસ્તે",
+    "ನಮಸ್ಕಾರ",
+    "നമസ്കാരം",
+    "ਸਤ",
+    "ਸ੍ਰੀ",
+    "ਅਕਾਲ",
+}
 
 
 def unsafe_reason(text: str) -> str | None:
@@ -31,8 +38,28 @@ def unsafe_reason(text: str) -> str | None:
     )
 
 
+def low_information_reason(text: str) -> str | None:
+    words = re.findall(r"[\w\u0900-\u0D7F]+", text.casefold(), re.UNICODE)
+    if words and len(words) <= 4 and set(words).issubset(GREETING_WORDS):
+        return "insufficient_grounded_context"
+    return None
+
+
 def context_sufficient(chunks: list[RetrievedChunk], threshold: float) -> bool:
-    return bool(chunks and max(c.rerank_score or c.fused_score for c in chunks) >= threshold)
+    if not chunks:
+        return False
+    # Cross-encoder probabilities are not calibrated across languages/domains.
+    # A lexical match is useful only when the semantic reranker also finds at
+    # least moderate support. Without this floor, a passage that merely repeats
+    # one query term can pass an unrelated answer.
+    return any(
+        chunk.language_match
+        and (
+            chunk.rerank_score >= threshold
+            or (chunk.sparse_score >= 4.0 and chunk.rerank_score >= threshold * 0.25)
+        )
+        for chunk in chunks
+    )
 
 
 def groundedness(answer: str, chunks: list[RetrievedChunk]) -> float:

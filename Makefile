@@ -15,7 +15,7 @@ dev:
 	@echo "Run 'make backend' and 'make frontend' in separate terminals"
 
 backend:
-	cd backend && ../.venv/bin/uvicorn app.main:app --reload --port $(BACKEND_PORT)
+	cd backend && ../.venv/bin/uvicorn app.main:app --loop asyncio --port $(BACKEND_PORT)
 
 frontend:
 	cd frontend && npm run dev
@@ -30,4 +30,5 @@ ablation:
 	cd backend && ../.venv/bin/python -m scripts.evaluate_chunking
 
 ingest:
-	.venv/bin/python -m scripts.ingest_msmarco --languages en hi ta --limit 1000 --strategy metadata --output backend/data/index/chunks.jsonl
+	.venv/bin/python -m scripts.ingest_msmarco --languages en hi ta te bn gu mr kn ml pa --limit 1000 --strategy metadata --output backend/data/index/chunks-full.jsonl
+	.venv/bin/python -m scripts.balance_corpus --source backend/data/index/chunks-full.jsonl --output backend/data/index/chunks.jsonl --per-language 3000

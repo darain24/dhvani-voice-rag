@@ -1,11 +1,16 @@
 .env
+.DS_Store
 .venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.pyc
 *.egg-info/
-backend/data/index/
+backend/data/index/*
+!backend/data/index/chunks.jsonl
+!backend/data/index/chunks-full.jsonl.gz
+!backend/data/index/eval_queries.jsonl
+!backend/data/index/embeddings-*.npy
 backend/data/runs.db
 backend/artifacts/*.db
 frontend/node_modules/

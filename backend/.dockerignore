@@ -1,0 +1,7 @@
+artifacts/
+data/index/chunks-full.jsonl
+data/index/*.tmp*
+data/runs.db
+tests/
+__pycache__/
+*.pyc

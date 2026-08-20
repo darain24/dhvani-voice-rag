@@ -15,7 +15,7 @@ async def evaluate(output_dir: Path = Path("artifacts")) -> list[dict]:
     settings = Settings(app_mode="offline", trace_db_path=output_dir / "guardrail-runs.db")
     pipeline = RAGPipeline(
         settings,
-        HybridRetriever(load_corpus(Path("data/sample_corpus.jsonl"))),
+        HybridRetriever(load_corpus(Path("data/sample_corpus.jsonl")), use_ml=False),
         TraceStore(settings.trace_db_path),
     )
     cases = [

@@ -40,7 +40,7 @@ async def benchmark(
         raise SystemExit(f"{provider.upper()}_API_KEY is required for live benchmark")
     pipeline = RAGPipeline(
         settings,
-        HybridRetriever(load_corpus(Path("data/sample_corpus.jsonl"))),
+        HybridRetriever(load_corpus(Path("data/sample_corpus.jsonl")), use_ml=False),
         TraceStore(settings.trace_db_path),
     )
     source_queries = [

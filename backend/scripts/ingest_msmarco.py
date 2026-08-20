@@ -86,15 +86,19 @@ def ingest(languages: list[str], limit: int, strategy: str, output: Path) -> int
         encoder = lambda texts: model.encode(texts, normalize_embeddings=True)
     chunks = chunk_passages(passages, strategy, encoder=encoder)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        "\n".join(chunk.model_dump_json() for chunk in chunks) + "\n", encoding="utf-8"
-    )
+    temporary_output = output.with_suffix(output.suffix + ".tmp")
+    with temporary_output.open("w", encoding="utf-8") as handle:
+        for chunk in chunks:
+            handle.write(chunk.model_dump_json() + "\n")
+    temporary_output.replace(output)
     return len(chunks)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--languages", nargs="+", default=["en", "hi", "ta"])
+    parser.add_argument(
+        "--languages", nargs="+", default=["en", "hi", "ta", "te", "bn", "gu", "mr", "kn", "ml", "pa"]
+    )
     parser.add_argument("--limit", type=int, default=1000, help="Rows per Indic-language config")
     parser.add_argument(
         "--strategy", choices=["fixed", "semantic", "native", "metadata"], default="metadata"
