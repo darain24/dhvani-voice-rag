@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      CORPUS_PATH: /app/data/index/chunks.jsonl
+      FULL_CORPUS_PATH: /app/data/index/chunks-full.jsonl.gz
+      TRACE_DB_PATH: /var/lib/dhvani/runs.db
+      CORS_ORIGINS: https://dhvani-rag.vercel.app
+    expose:
+      - "8000"
+    volumes:
+      - dhvani_state:/var/lib/dhvani
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 8s
+      retries: 8
+      start_period: 180s
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?PUBLIC_HOST is required}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  dhvani_state:
+  caddy_data:
+  caddy_config:
