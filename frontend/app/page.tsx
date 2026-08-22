@@ -32,6 +32,14 @@ const AUTO_SUGGESTIONS = [
   ["bn", SUGGESTIONS.bn[0]],
 ] as const;
 
+// Published from backend/artifacts/retrieval_quality_10lang.json (50 labelled queries).
+const RETRIEVAL_METRICS = [
+  {value: "96%", label: "Hit@5", detail: "48 / 50 queries", tone: "sun"},
+  {value: "100%", label: "Language precision", detail: "top-result match", tone: "sea"},
+  {value: "87.9", unit: "ms", label: "Retrieval P50", detail: "median latency", tone: "coral"},
+  {value: "117.3", unit: "ms", label: "Retrieval P90", detail: "90th percentile", tone: "palmTone"},
+] as const;
+
 export default function Home() {
   const [query, setQuery] = useState("");
   const [answer, setAnswer] = useState("");
@@ -124,18 +132,18 @@ export default function Home() {
     <main>
       <div className="aurora" aria-hidden="true"><i className="orb orbOne"/><i className="orb orbTwo"/><i className="orb orbThree"/></div>
       <nav>
-        <div className="brand"><span className="brandMark">ध्व</span><span>Dhvani</span></div>
-        <div className="navCenter"><span>Voice</span><i/><span>10 languages</span><i/><span>Cited answers</span></div>
+        <div className="brand"><span className="brandMark"><i/><b>ध्व</b></span><span>Dhvani<small>HH Goa ’26</small></span></div>
+        <div className="navCenter"><span>Voice-first RAG</span><i/><span>10 Indian languages</span><i/><span>Evidence included</span></div>
         <div className="live"><i /> system online</div>
       </nav>
       <section className="appShell">
         <section className="questionPane">
           <div className="heroIntro">
           <div className="heroCopy">
-            <p className="eyebrow"><span/>Built for the way India asks</p>
-            <h1>Ask once.<br/><em>Understand clearly.</em></h1>
+            <p className="eyebrow"><span/>HH Goa 2026 · Multilingual intelligence</p>
+            <h1>Ask India.<br/><em>Find clarity.</em></h1>
             <p className="lede">Speak or type naturally. Dhvani searches multilingual sources, checks what it finds, and shows the evidence behind every answer.</p>
-            <div className="trustRow"><span>No black-box answers</span><span>Source-level citations</span><span>Voice first</span></div>
+            <div className="trustRow"><span>Grounded answers</span><span>Source-level citations</span><span>Voice first</span></div>
           </div>
           </div>
           <form onSubmit={submit} className="askBox">
@@ -161,7 +169,20 @@ export default function Home() {
             </div>
           </div>
           {error && <div className="error">{error}</div>}
-          <section className="proof"><div><b>10</b><span>Languages</span></div><div><b>100k+</b><span>Knowledge chunks</span></div><div><b>96%</b><span>Primary Hit@5</span></div><div><b>≈88ms</b><span>Primary retrieval</span></div></section>
+          <section className="analytics" aria-label="Measured retrieval analytics">
+            <header>
+              <span><i/>Retrieval analytics</span>
+              <small>50-query labelled evaluation</small>
+            </header>
+            <div className="metricGrid">
+              {RETRIEVAL_METRICS.map(metric => <article className={`metric ${metric.tone}`} key={metric.label}>
+                <div><strong>{metric.value}</strong>{"unit" in metric && <b>{metric.unit}</b>}</div>
+                <span>{metric.label}</span>
+                <small>{metric.detail}</small>
+              </article>)}
+            </div>
+            <footer><span>100,170 indexed chunks</span><i/><span>10 languages</span><i/><span>Measured offline</span></footer>
+          </section>
         </section>
 
         <section className={`responsePane ${answer || result ? "hasAnswer" : ""}`} aria-live="polite">
@@ -169,7 +190,7 @@ export default function Home() {
             <article className="answerPanel">
               <header><span className="sectionLabel"><i/>Grounded answer</span>{result && <span className={`badge ${result.guardrail}`}>{result.guardrail === "passed" ? "✓ checks passed" : "⚠ guardrail fired"}</span>}</header>
               <div className="answer">{answer}<span className={status === "retrieving" ? "cursor" : ""}/></div>
-              {result && <footer><span>LLM {result.provider}</span>{result.transcription_provider && <span>STT {result.transcription_provider}</span>}<span>INDEX {result.retrieval_tier ?? "primary"}</span><span>{result.language.toUpperCase()}</span><span>{total.toFixed(0)} ms</span><a href={`${API}/api/runs/${result.run_id}`} target="_blank">trace ↗</a></footer>}
+              {result && <footer><span>LLM {result.provider}</span>{result.transcription_provider && <span>STT {result.transcription_provider}</span>}<span>INDEX {result.retrieval_tier ?? "primary"}</span><span>{result.language.toUpperCase()}</span><span>{total.toFixed(0)} ms</span></footer>}
             </article>
             <aside className="sources">
               <header><span className="sectionLabel"><i/>Retrieved evidence</span><span>{result?.chunks.length ?? 0} passages</span></header>
@@ -179,10 +200,15 @@ export default function Home() {
               </div>)}</div>
             </aside>
           </section> : <div className={`responseEmpty ${status === "retrieving" || status === "transcribing" ? "working" : ""}`}>
-            <div className="signalHalo" aria-hidden="true"><span>ध्व</span></div>
+            <div className="goaScene" aria-hidden="true">
+              <div className="sunDisc"><span>ध्व</span></div>
+              <i className="palm palmLeft"/><i className="palm palmRight"/>
+              <div className="seaLines"><i/><i/><i/></div>
+            </div>
             <div className="waveform" aria-hidden="true">{[18,34,50,28,62,42,70,38,54,24,46,18].map((height, index) => <i key={index} style={{"--wave-height": `${height}px`, "--delay": `${index * -0.09}s`} as React.CSSProperties}/>)}</div>
-            <p>{status === "retrieving" ? "Finding the strongest evidence…" : status === "transcribing" ? "Understanding your voice…" : "Your grounded answer will appear here"}</p>
-            <small>{status === "idle" ? "Ask with your voice or keyboard to begin" : statusText(status)}</small>
+            <p>{status === "retrieving" ? "Finding the strongest evidence…" : status === "transcribing" ? "Understanding your voice…" : "Your grounded answer lands here"}</p>
+            <small>{status === "idle" ? "Speak or type a question to begin" : statusText(status)}</small>
+            <div className="qualityPill"><b>96%</b><span>measured Hit@5</span><i/><b>10</b><span>languages</span></div>
             <div className="languageLine">EN · HI · TA · TE · BN · GU · MR · KN · ML · PA</div>
           </div>
           }
