@@ -1,0 +1,11 @@
+backend/
+.venv/
+.git/
+.planning/
+.ruff_cache/
+.vercel/
+.env.local
+frontend/node_modules/
+frontend/.next/
+*.docx
+*.png
