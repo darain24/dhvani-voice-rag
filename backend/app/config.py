@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     cerebras_api_key: str = ""
     cerebras_model: str = "gpt-oss-120b"
     groq_api_key: str = ""
-    groq_model: str = "qwen/qwen3.6-27b"
+    groq_model: str = "qwen/qwen3.8-27b"
     groq_stt_model: str = "whisper-large-v3-turbo"
     sarvam_api_key: str = ""
     sarvam_stt_model: str = "saaras:v3"

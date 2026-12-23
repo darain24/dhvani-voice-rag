@@ -1,1 +1,1 @@
-"""HH Goa multilingual voice RAG backend."""
+"""Dhvani multilingual voice RAG backend."""

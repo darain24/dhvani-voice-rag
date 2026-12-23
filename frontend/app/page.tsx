@@ -5,7 +5,7 @@ import {FormEvent, useRef, useState} from "react";
 type Chunk = {id: string; text: string; language: string; source_passage_id: string; rerank_score: number; fused_score: number};
 type Result = {run_id: string; transcript: string; language: string; answer: string; provider: string; transcription_provider?: string; retrieval_tier?: string; chunks: Chunk[]; guardrail: string; guardrail_reason?: string; timings_ms: Record<string, number>};
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8001";
 const LANGUAGES = [
   ["", "Auto language"], ["en", "English"], ["hi", "हिन्दी"], ["ta", "தமிழ்"],
   ["te", "తెలుగు"], ["bn", "বাংলা"], ["gu", "ગુજરાતી"], ["mr", "मराठी"],
@@ -132,7 +132,7 @@ export default function Home() {
     <main>
       <div className="aurora" aria-hidden="true"><i className="orb orbOne"/><i className="orb orbTwo"/><i className="orb orbThree"/></div>
       <nav>
-        <div className="brand"><span className="brandMark"><i/><b>ध्व</b></span><span>Dhvani<small>HH Goa ’26</small></span></div>
+        <div className="brand"><span className="brandMark"><i/><b>ध्व</b></span><span>Dhvani<small>Multilingual RAG</small></span></div>
         <div className="navCenter"><span>Voice-first RAG</span><i/><span>10 Indian languages</span><i/><span>Evidence included</span></div>
         <div className="live"><i /> system online</div>
       </nav>
@@ -140,7 +140,7 @@ export default function Home() {
         <section className="questionPane">
           <div className="heroIntro">
           <div className="heroCopy">
-            <p className="eyebrow"><span/>HH Goa 2026 · Multilingual intelligence</p>
+            <p className="eyebrow"><span/>Voice-first · Multilingual intelligence</p>
             <h1>Ask India.<br/><em>Find clarity.</em></h1>
             <p className="lede">Speak or type naturally. Dhvani searches multilingual sources, checks what it finds, and shows the evidence behind every answer.</p>
             <div className="trustRow"><span>Grounded answers</span><span>Source-level citations</span><span>Voice first</span></div>

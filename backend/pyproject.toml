@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "goa-voice-rag"
+name = "dhvani-voice-rag"
 version = "0.1.0"
-description = "Voice-enabled multilingual hybrid RAG for HH Goa 2026"
+description = "Voice-enabled multilingual hybrid RAG"
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "fastapi>=0.115,<1",

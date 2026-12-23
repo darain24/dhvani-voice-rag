@@ -74,7 +74,7 @@ async def lifespan(app: FastAPI):
         await app.state.pipeline.providers.close()
 
 
-app = FastAPI(title="Goa Voice RAG", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Dhvani Voice RAG", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().allowed_origins,

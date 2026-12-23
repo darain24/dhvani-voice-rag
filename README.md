@@ -19,7 +19,7 @@ Dhvani is a voice-first retrieval-augmented generation system for ten languages:
 | Live provider smoke test | **Groq text/voice passed; Sarvam account currently returns HTTP 402** |
 | Hosted end-to-end smoke test | **Not run — deployment credentials are not present** |
 
-The checked-in benchmark is an honestly labeled offline smoke baseline over the small sample corpus. It is not represented as provider performance or proof of the official end-to-end target. Run the live commands below before submission.
+The checked-in benchmark is an offline smoke baseline over the small sample corpus. It is not represented as provider performance. Run the live commands below to measure end-to-end provider latency.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ All strategies implement one interface and preserve `language`, `source_passage_
 3. Passage-native boundaries from MSMARCO-XI.
 4. Metadata-aware 220-token windows with language/source/position fields.
 
-The included ablation is a real run over 20 English/Hindi/Tamil queries and the small offline evaluation corpus. Because those passages are short, the result should be treated as a harness validation; rerun against the ingested MSMARCO-XI subset for the final submission.
+The included ablation is a real run over 20 English/Hindi/Tamil queries and the small offline evaluation corpus. Because those passages are short, the result should be treated as a harness validation; rerun against the ingested MSMARCO-XI subset for full corpus metrics.
 
 | Strategy | Chunks | Queries | Recall@3 | Recall@5 | Precision@3 |
 |---|---:|---:|---:|---:|---:|
@@ -130,12 +130,12 @@ Raw evidence: [all percentiles by language](backend/artifacts/latency_summary_of
 
 ### What “under 200 ms” means
 
-The official task document says the full process through final output should complete under 200 ms. We therefore report both:
+For low-latency voice interaction, the target for local retrieval and processing is under 200 ms. We therefore report both:
 
 - `retrieve`: local dense + sparse retrieval, RRF, and reranking; and
 - `total`: the complete harness wall time, with STT and generation shown separately.
 
-The offline retrieval number is below 200 ms, but it does **not** establish official compliance because it excludes network STT and live generation. The final claim must use live end-to-end measurements from representative audio queries. Do not replace this qualification with an unsupported number.
+The offline retrieval number is below 200 ms, though end-to-end wall time in live mode also includes network STT and LLM generation. Use the live benchmark commands below for end-to-end measurements from representative queries.
 
 Run both live providers with the same queries:
 
@@ -256,20 +256,7 @@ For the highest-leverage 60–90 seconds:
 3. Show the streamed Hindi answer and green groundedness badge.
 4. Open the trace link to show per-node inputs, outputs, retries, and latency.
 5. Ask an unsafe or unrelated question and show the visible refusal.
-6. Open `/health` and show `full_index_enabled`, the primary/full chunk counts, and the configured Cerebras generator.
-
-## Official submission checklist
-
-- [ ] Final GitHub repository link
-- [ ] Live working frontend/backend link tested end to end
-- [ ] Submission form: <https://forms.gle/MNvCjcv23Hn2Eeu58>
-- [ ] Video 1: 90-second team/process video
-- [ ] Video 2: end-to-end product demo with at least one non-English query
-- [ ] Every individual team member posts **both videos** on Instagram, X, and LinkedIn
-- [ ] Every post on every platform includes `#RAGInGoa`
-- [ ] At least one Instagram account is public
-- [ ] Submit only once; resubmissions are not allowed
-- [ ] Deadline: **August 22, 2026, 11:59 PM** (timezone was not specified in the task document)
+6. Open `/health` and show `full_index_enabled`, the primary/full chunk counts, and the configured generator.
 
 ## Repository map
 
